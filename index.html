@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurelia Brass & Keys | Piano, Saxophone & Flute Lessons & Live Gigs</title>
+    <title>Mark Xander Music | Piano, Saxophone & Flute Lessons & Live Gigs</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <!-- Tone.js for subtle synthesized instrument preview notes -->
+    <!-- Tone.js for synthesized instrument tonal previews -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <script>
         tailwind.config = {
@@ -36,26 +36,23 @@
         }
     </script>
     <style>
-        /* Custom subtle scrollbar and utility transitions */
         body {
             background-color: #0B0D13;
             color: #FAF8F5;
             overflow-x: hidden;
         }
         .glass-nav {
-            background: rgba(11, 13, 19, 0.85);
+            background: rgba(11, 13, 19, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
         .gold-glow {
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.16);
         }
         .gold-glow-hover:hover {
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 32px rgba(212, 175, 55, 0.32);
         }
-        /* Custom radio/checkbox styling */
-        input[type="date"]::-webkit-calendar-picker-indicator,
-        input[type="time"]::-webkit-calendar-picker-indicator {
+        input[type="date"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
             cursor: pointer;
         }
@@ -63,18 +60,18 @@
 </head>
 <body class="antialiased selection:bg-brass-500 selection:text-midnight">
 
-    <!-- Navigation Bar -->
+    <!-- Sticky Navigation Bar -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
                 <a href="#" class="flex items-center space-x-3 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brass-400 to-brass-600 flex items-center justify-center text-midnight font-serif font-bold text-xl shadow-lg group-hover:scale-105 transition-transform">
-                        ♪
+                        MX
                     </div>
                     <div>
-                        <span class="font-serif text-xl font-bold tracking-wide text-ivory block leading-none">Aurelia</span>
-                        <span class="text-[11px] uppercase tracking-[0.2em] text-brass-400 font-medium">Brass & Keys</span>
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-ivory block leading-none">Mark Xander</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-brass-400 font-medium">Piano • Sax • Flute</span>
                     </div>
                 </a>
 
@@ -82,24 +79,24 @@
                 <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
                     <a href="#pricing" class="hover:text-brass-400 transition-colors">Rates & Packages</a>
                     <a href="#how-it-works" class="hover:text-brass-400 transition-colors">How It Works</a>
-                    <a href="#repertoire" class="hover:text-brass-400 transition-colors">Repertoire</a>
-                    <a href="#faq" class="hover:text-brass-400 transition-colors">FAQ</a>
+                    <a href="#repertoire" class="hover:text-brass-400 transition-colors">Sound & Repertoire</a>
+                    <a href="#booking" class="hover:text-brass-400 transition-colors">Book & Pay</a>
                 </nav>
 
                 <!-- Currency Switcher & CTA -->
-                <div class="flex items-center space-x-3 sm:space-x-4">
-                    <!-- Currency Toggle -->
-                    <div class="bg-slatecard p-1 rounded-xl border border-white/10 flex items-center text-xs font-semibold" role="group" aria-label="Currency Switcher">
-                        <button id="btn-ugx" onclick="setCurrency('UGX')" class="px-2.5 py-1.5 rounded-lg bg-brass-500 text-midnight transition-all cursor-pointer">UGX</button>
-                        <button id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer">USD</button>
+                <div class="flex items-center space-x-2.5 sm:space-x-4">
+                    <!-- Dual-Currency Toggle (UGX / USD) -->
+                    <div class="bg-slatecard p-1 rounded-xl border border-white/10 flex items-center text-xs font-bold" role="group" aria-label="Currency Switcher">
+                        <button type="button" id="btn-ugx" onclick="setCurrency('UGX')" class="px-2.5 py-1.5 rounded-lg bg-brass-500 text-midnight transition-all cursor-pointer">UGX</button>
+                        <button type="button" id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer">USD</button>
                     </div>
 
-                    <a href="#booking" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-semibold text-sm transition-all shadow-md">
+                    <a href="#booking" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-sm transition-all shadow-md">
                         Book Now
                     </a>
 
-                    <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none" aria-label="Open Menu">
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle Menu">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -112,86 +109,96 @@
         <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
             <a href="#pricing" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brass-400">Rates & Packages</a>
             <a href="#how-it-works" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brass-400">How It Works</a>
-            <a href="#repertoire" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brass-400">Repertoire</a>
-            <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brass-400">FAQ</a>
-            <a href="#booking" onclick="toggleMobileMenu()" class="block w-full text-center mt-3 px-4 py-3 rounded-xl bg-brass-500 text-midnight font-semibold">Book Lesson or Gig</a>
+            <a href="#repertoire" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brass-400">Sound & Repertoire</a>
+            <a href="#booking" onclick="toggleMobileMenu()" class="block w-full text-center mt-3 px-4 py-3 rounded-xl bg-brass-500 text-midnight font-bold">Book Lesson or Live Gig</a>
         </div>
     </header>
 
     <!-- 1. Hero Section -->
-    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
-        <!-- Decorative Background Gradients -->
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brass-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-brass-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-4xl mx-auto">
-                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-brass-500/30 text-brass-400 text-xs sm:text-sm font-medium mb-6">
-                    <span>🎹 Piano</span>
-                    <span>•</span>
-                    <span>🎷 Saxophone</span>
-                    <span>•</span>
-                    <span>🎶 Flute</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-brass-500/30 text-brass-400 text-xs sm:text-sm font-medium mb-6">
+                <span>🎹 Piano</span>
+                <span>•</span>
+                <span>🎷 Saxophone</span>
+                <span>•</span>
+                <span>🎶 Flute</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ivory leading-[1.15] max-w-4xl mx-auto mb-6">
+                Master Your Instrument or <span class="text-transparent bg-clip-text bg-gradient-to-r from-brass-400 via-yellow-200 to-brass-500">Elevate Your Event</span>
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed font-light">
+                Private 1-on-1 music lessons in Kampala & worldwide online, plus soulful live instrumental performances for weddings, corporate galas, and private lounges.
+            </p>
+
+            <!-- Quick Synthesized Audio Preview Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <span class="text-xs text-gray-400 mr-1">Tap to preview tone:</span>
+                <button type="button" onclick="playInstrumentPreview('piano')" class="px-3.5 py-2 rounded-xl bg-slatecard hover:bg-white/10 border border-white/15 text-xs font-semibold text-ivory flex items-center space-x-1.5 transition-all cursor-pointer">
+                    <span>🎹</span><span>Piano Chord</span><span class="text-brass-400">▶</span>
+                </button>
+                <button type="button" onclick="playInstrumentPreview('sax')" class="px-3.5 py-2 rounded-xl bg-slatecard hover:bg-white/10 border border-white/15 text-xs font-semibold text-ivory flex items-center space-x-1.5 transition-all cursor-pointer">
+                    <span>🎷</span><span>Saxophone Riff</span><span class="text-brass-400">▶</span>
+                </button>
+                <button type="button" onclick="playInstrumentPreview('flute')" class="px-3.5 py-2 rounded-xl bg-slatecard hover:bg-white/10 border border-white/15 text-xs font-semibold text-ivory flex items-center space-x-1.5 transition-all cursor-pointer">
+                    <span>🎶</span><span>Flute Melody</span><span class="text-brass-400">▶</span>
+                </button>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
+                <button type="button" onclick="jumpToBooking('lesson')" class="w-full sm:w-auto flex-1 px-8 py-4 rounded-2xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-base transition-all shadow-lg gold-glow-hover flex items-center justify-center space-x-2 cursor-pointer">
+                    <span>Book a Lesson</span>
+                    <span>→</span>
+                </button>
+                <button type="button" onclick="jumpToBooking('gig')" class="w-full sm:w-auto flex-1 px-8 py-4 rounded-2xl bg-slatecard hover:bg-white/10 text-ivory border border-white/15 font-semibold text-base transition-all flex items-center justify-center space-x-2 cursor-pointer">
+                    <span>Book a Live Gig</span>
+                    <span class="text-brass-400">♪</span>
+                </button>
+            </div>
+
+            <!-- Key Highlights Strip -->
+            <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div>
+                    <p class="text-xl sm:text-2xl font-serif font-bold text-brass-400">3 Instruments</p>
+                    <p class="text-xs text-gray-400 mt-1">Piano, Saxophone & Flute</p>
                 </div>
-
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ivory leading-[1.15] mb-6">
-                    Master Your Instrument or <span class="text-transparent bg-clip-text bg-gradient-to-r from-brass-400 via-yellow-200 to-brass-500">Elevate Your Event</span>
-                </h1>
-
-                <p class="text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-                    Personalized 1-on-1 music coaching for aspiring musicians of all levels, and soulful live instrumental performances tailored for weddings, corporate galas, and intimate lounges.
-                </p>
-
-                <!-- Quick Action CTA Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <button onclick="jumpToBooking('lesson')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-base transition-all shadow-lg gold-glow-hover flex items-center justify-center space-x-2 cursor-pointer">
-                        <span>Book a Lesson</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </button>
-                    <button onclick="jumpToBooking('gig')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slatecard hover:bg-white/10 text-ivory border border-white/15 font-semibold text-base transition-all flex items-center justify-center space-x-2 cursor-pointer">
-                        <span>Book a Live Gig</span>
-                        <svg class="w-5 h-5 text-brass-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
-                    </button>
+                <div>
+                    <p class="text-xl sm:text-2xl font-serif font-bold text-brass-400">Kampala & Online</p>
+                    <p class="text-xs text-gray-400 mt-1">In-Person or Global Zoom</p>
                 </div>
-
-                <!-- Trust & Format Badges -->
-                <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-                    <div>
-                        <p class="text-2xl font-serif font-bold text-brass-400">3 Instruments</p>
-                        <p class="text-xs text-gray-400 mt-1">Piano, Sax & Flute</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl font-serif font-bold text-brass-400">Flexible Modes</p>
-                        <p class="text-xs text-gray-400 mt-1">Online & In-Person</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl font-serif font-bold text-brass-400">Custom Sets</p>
-                        <p class="text-xs text-gray-400 mt-1">Jazz, Soul, Afrobeat & Classical</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl font-serif font-bold text-brass-400">Pro Gear</p>
-                        <p class="text-xs text-gray-400 mt-1">PA & Backing Tracks Ready</p>
-                    </div>
+                <div>
+                    <p class="text-xl sm:text-2xl font-serif font-bold text-brass-400">MTN MoMo Ready</p>
+                    <p class="text-xs text-gray-400 mt-1">Fast Booking via 0776 040 227</p>
+                </div>
+                <div>
+                    <p class="text-xl sm:text-2xl font-serif font-bold text-brass-400">Custom Setlists</p>
+                    <p class="text-xs text-gray-400 mt-1">Afrobeat, Jazz, Soul & Classical</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. Services & Interactive Pricing Section -->
+    <!-- 2. Pricing & Packages Section -->
     <section id="pricing" class="py-20 bg-charcoal/60 border-y border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Transparent Rates</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-4">Services & Pricing Packages</h2>
+                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Transparent Pricing</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-4">Rates & Packages</h2>
                 <p class="text-gray-400 text-sm sm:text-base">
-                    Switch between Music Lessons and Live Event Performances below. Toggle currencies anytime in the top bar.
+                    Choose between private music coaching or live event performance packages. Toggle between UGX and USD anytime in the top menu.
                 </p>
 
                 <!-- Tab Switcher: Music Lessons vs Live Gigs -->
                 <div class="mt-8 inline-flex p-1.5 rounded-2xl bg-midnight border border-white/10">
-                    <button id="tab-lessons" onclick="switchPricingTab('lessons')" class="px-6 py-3 rounded-xl text-sm font-bold bg-brass-500 text-midnight transition-all cursor-pointer">
+                    <button type="button" id="tab-lessons" onclick="switchPricingTab('lessons')" class="px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-brass-500 text-midnight transition-all cursor-pointer">
                         🎓 Music Lessons
                     </button>
-                    <button id="tab-gigs" onclick="switchPricingTab('gigs')" class="px-6 py-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">
+                    <button type="button" id="tab-gigs" onclick="switchPricingTab('gigs')" class="px-5 sm:px-6 py-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">
                         🎷 Live Event Gigs
                     </button>
                 </div>
@@ -199,50 +206,38 @@
 
             <!-- LESSONS PRICING CARDS -->
             <div id="pricing-lessons" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Tier 1: 30-Min Discovery / Single Session -->
+                <!-- Card 1: 30-Min Trial / Beginner -->
                 <div class="rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between hover:border-brass-500/40 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">Single Session</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">Trial / Beginner</span>
                             <span class="text-xs text-brass-400 font-semibold">30 Minutes</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">Starter / Tune-Up</h3>
-                        <p class="text-gray-400 text-sm mb-6">Ideal for young beginners, trial consultations, or quick technique brush-ups on Piano, Sax, or Flute.</p>
+                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">30-Min Trial / Beginner</h3>
+                        <p class="text-gray-400 text-sm mb-6">Great for first-time learners, kids, or an introductory assessment on Piano, Saxophone, or Flute.</p>
 
                         <div class="mb-6 pb-6 border-b border-white/10">
-                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="55,000 UGX" data-usd="$15 USD">55,000 UGX</span>
-                            <span class="text-xs text-gray-400 block mt-1">per 30-min session</span>
+                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="UGX 50,000" data-usd="$15 USD">UGX 50,000</span>
+                            <span class="text-xs text-gray-400 block mt-1">per 30-minute session</span>
                         </div>
 
                         <ul class="space-y-3 text-sm text-gray-300 mb-8">
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Choice of Piano, Saxophone, or Flute</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Posture, embouchure & finger fundamentals</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Online (Zoom/Meet) or Studio In-Person</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Digital practice sheet summary</span>
-                            </li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Piano, Saxophone, or Flute</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Posture, breathing & basic note reading</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Kampala In-Person or Zoom Online</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Personalized practice roadmap</span></li>
                         </ul>
                     </div>
 
-                    <button onclick="selectPackageAndBook('lesson', 'single_30')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
+                    <button type="button" onclick="selectPackageAndBook('lesson', 'lesson_30')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
                         Select 30-Min Session
                     </button>
                 </div>
 
-                <!-- Tier 2: Monthly Bundle (Most Popular) -->
+                <!-- Card 2: 4x 60-Min Monthly Bundle (Featured) -->
                 <div class="rounded-3xl bg-gradient-to-b from-slatecard to-midnight border-2 border-brass-500 p-8 flex flex-col justify-between relative gold-glow transform md:-translate-y-2">
                     <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brass-500 text-midnight text-xs font-bold uppercase tracking-wider shadow">
-                        Most Popular • Save 12%
+                        Best Value • Save UGX 40,000
                     </div>
 
                     <div>
@@ -250,79 +245,52 @@
                             <span class="px-3 py-1 rounded-full bg-brass-500/20 text-brass-400 text-xs font-semibold">Monthly Bundle</span>
                             <span class="text-xs text-brass-400 font-semibold">4 × 60 Mins</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">Monthly Mastery Pack</h3>
-                        <p class="text-gray-400 text-sm mb-6">Consistent weekly coaching designed for steady progress in sight-reading, improvisation, and repertoire.</p>
+                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">4× 60-Min Monthly Bundle</h3>
+                        <p class="text-gray-400 text-sm mb-6">Structured weekly 1-hour coaching to build strong technique, ear training, and full song repertoire.</p>
 
                         <div class="mb-6 pb-6 border-b border-white/10">
-                            <span class="text-3xl sm:text-4xl font-bold text-brass-400 price-display" data-ugx="350,000 UGX" data-usd="$95 USD">350,000 UGX</span>
-                            <span class="text-xs text-gray-400 block mt-1">for 4 weekly 1-hour lessons</span>
+                            <span class="text-3xl sm:text-4xl font-bold text-brass-400 price-display" data-ugx="UGX 280,000" data-usd="$85 USD">UGX 280,000</span>
+                            <span class="text-xs text-gray-400 block mt-1">4 weekly 1-hour sessions</span>
                         </div>
 
                         <ul class="space-y-3 text-sm text-gray-200 mb-8">
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>4 full 60-minute 1-on-1 sessions</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Custom curriculum (Classical, Jazz, Gospel, Pop)</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Custom backing tracks & sheet music included</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>WhatsApp practice feedback between lessons</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Flexible rescheduling (24h notice)</span>
-                            </li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>4 full 60-minute private lessons</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Custom sheet music & play-along tracks</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Improvisation, scales & gospel/jazz chords</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>WhatsApp video check-ins between sessions</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Flexible rescheduling with 24h notice</span></li>
                         </ul>
                     </div>
 
-                    <button onclick="selectPackageAndBook('lesson', 'bundle_4x60')" class="w-full py-3.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-sm transition-all shadow-lg cursor-pointer">
+                    <button type="button" onclick="selectPackageAndBook('lesson', 'lesson_bundle')" class="w-full py-3.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-sm transition-all shadow-lg cursor-pointer">
                         Select Monthly Bundle
                     </button>
                 </div>
 
-                <!-- Tier 3: Standard 60-Min Single Session -->
+                <!-- Card 3: 60-Min Standard Session -->
                 <div class="rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between hover:border-brass-500/40 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">Single Session</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">Standard Session</span>
                             <span class="text-xs text-brass-400 font-semibold">60 Minutes</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">Deep-Dive Standard</h3>
-                        <p class="text-gray-400 text-sm mb-6">Full-hour pay-as-you-go lesson for intermediate/advanced players, audition prep, or adult learners.</p>
+                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">60-Min Standard Session</h3>
+                        <p class="text-gray-400 text-sm mb-6">Full-hour pay-as-you-go session ideal for adult learners, intermediate players, or focused song prep.</p>
 
                         <div class="mb-6 pb-6 border-b border-white/10">
-                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="100,000 UGX" data-usd="$28 USD">100,000 UGX</span>
-                            <span class="text-xs text-gray-400 block mt-1">per 60-min session</span>
+                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="UGX 80,000" data-usd="$25 USD">UGX 80,000</span>
+                            <span class="text-xs text-gray-400 block mt-1">per 60-minute session</span>
                         </div>
 
                         <ul class="space-y-3 text-sm text-gray-300 mb-8">
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Full 60 minutes of focused instruction</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Music theory, ear training & tone development</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Online or In-Person (Home visit add-on available)</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>No monthly commitment required</span>
-                            </li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Full 60 minutes of 1-on-1 coaching</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Tone control, sight-reading & soloing</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Kampala In-Person or Zoom Online</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>No monthly commitment required</span></li>
                         </ul>
                     </div>
 
-                    <button onclick="selectPackageAndBook('lesson', 'single_60')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
+                    <button type="button" onclick="selectPackageAndBook('lesson', 'lesson_60')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
                         Select 60-Min Session
                     </button>
                 </div>
@@ -330,248 +298,189 @@
 
             <!-- LIVE GIGS PRICING CARDS (Hidden by default) -->
             <div id="pricing-gigs" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Gig Tier 1: Solo Lounge / Cocktail Set -->
+                <!-- Gig 1: 1-Hr Cocktail / Lounge Set -->
                 <div class="rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between hover:border-brass-500/40 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">Intimate Set</span>
                             <span class="text-xs text-brass-400 font-semibold">1 Hour</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">Cocktail & Lounge Set</h3>
-                        <p class="text-gray-400 text-sm mb-6">Sophisticated ambient Saxophone, Flute, or Piano for dinners, proposals, art openings, and cocktail hours.</p>
+                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">1-Hr Cocktail / Lounge Set</h3>
+                        <p class="text-gray-400 text-sm mb-6">Warm, refined live Saxophone, Flute, or Piano for cocktail receptions, proposals, dinners, and art nights.</p>
 
                         <div class="mb-6 pb-6 border-b border-white/10">
-                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="550,000 UGX" data-usd="$150 USD">550,000 UGX</span>
+                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="UGX 350,000" data-usd="$100 USD">UGX 350,000</span>
                             <span class="text-xs text-gray-400 block mt-1">1 hour live performance</span>
                         </div>
 
                         <ul class="space-y-3 text-sm text-gray-300 mb-8">
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Solo Saxophone, Flute, or Digital Piano</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Curated Smooth Jazz, Soul & Bossa Nova setlist</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Compact portable speaker included (up to 50 guests)</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>1 custom song request learned for your moment</span>
-                            </li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Choice of Saxophone, Flute, or Piano</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Smooth Jazz, Bossa Nova & Soul setlist</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>1 custom song request arranged for you</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Early arrival for soundcheck</span></li>
                         </ul>
                     </div>
 
-                    <button onclick="selectPackageAndBook('gig', 'solo_1hr')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
-                        Book 1-Hr Lounge Set
+                    <button type="button" onclick="selectPackageAndBook('gig', 'gig_1hr')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
+                        Select 1-Hr Lounge Set
                     </button>
                 </div>
 
-                <!-- Gig Tier 2: Event Headline Set (2 Hours) -->
+                <!-- Gig 2: 2-Hr Headline / Dinner Set (Featured) -->
                 <div class="rounded-3xl bg-gradient-to-b from-slatecard to-midnight border-2 border-brass-500 p-8 flex flex-col justify-between relative gold-glow transform md:-translate-y-2">
                     <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brass-500 text-midnight text-xs font-bold uppercase tracking-wider shadow">
-                        Most Booked for Events
+                        Most Popular for Events
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-brass-500/20 text-brass-400 text-xs font-semibold">Featured Set</span>
+                            <span class="px-3 py-1 rounded-full bg-brass-500/20 text-brass-400 text-xs font-semibold">Featured Show</span>
                             <span class="text-xs text-brass-400 font-semibold">2 Hours</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">Event Headline Show</h3>
-                        <p class="text-gray-400 text-sm mb-6">Multi-instrument showcase switching seamlessly between Saxophone, Flute & Keys for receptions and private parties.</p>
+                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">2-Hr Headline / Dinner Set</h3>
+                        <p class="text-gray-400 text-sm mb-6">Dynamic multi-instrument showcase switching between Saxophone, Flute & Keys for corporate dinners & parties.</p>
 
                         <div class="mb-6 pb-6 border-b border-white/10">
-                            <span class="text-3xl sm:text-4xl font-bold text-brass-400 price-display" data-ugx="1,000,000 UGX" data-usd="$275 USD">1,000,000 UGX</span>
-                            <span class="text-xs text-gray-400 block mt-1">2 hours (two 45-min sets + intermission)</span>
+                            <span class="text-3xl sm:text-4xl font-bold text-brass-400 price-display" data-ugx="UGX 600,000" data-usd="$170 USD">UGX 600,000</span>
+                            <span class="text-xs text-gray-400 block mt-1">2 hours live performance</span>
                         </div>
 
                         <ul class="space-y-3 text-sm text-gray-200 mb-8">
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Multi-instrument performance (Sax, Flute & Keys)</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Upbeat Afrobeat, R&B, Pop & Smooth Jazz</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Up to 3 custom song arrangements included</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Wireless mic roaming option for crowd interaction</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Sound check 60 mins prior to guest arrival</span>
-                            </li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Multi-Instrument Combo (Sax, Flute & Piano)</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Afrobeat, R&B, Pop & Smooth Jazz sets</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Up to 3 custom song requests included</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Wireless roaming saxophone crowd interaction</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Setup & soundcheck 60 mins before event</span></li>
                         </ul>
                     </div>
 
-                    <button onclick="selectPackageAndBook('gig', 'headline_2hr')" class="w-full py-3.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-sm transition-all shadow-lg cursor-pointer">
-                        Book 2-Hr Headline Set
+                    <button type="button" onclick="selectPackageAndBook('gig', 'gig_2hr')" class="w-full py-3.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-sm transition-all shadow-lg cursor-pointer">
+                        Select 2-Hr Headline Set
                     </button>
                 </div>
 
-                <!-- Gig Tier 3: Full Wedding / Corporate Gala -->
+                <!-- Gig 3: 3+ Hr Wedding / Gala Experience -->
                 <div class="rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between hover:border-brass-500/40 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">All-Inclusive</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 text-gray-300 text-xs font-medium">Full Coverage</span>
                             <span class="text-xs text-brass-400 font-semibold">3+ Hours</span>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">Wedding & Gala Suite</h3>
-                        <p class="text-gray-400 text-sm mb-6">Complete musical coverage from ceremony aisle walk on Flute/Piano to high-energy Saxophone reception sets.</p>
+                        <h3 class="font-serif text-2xl font-bold text-ivory mb-2">3+ Hr Wedding / Gala Experience</h3>
+                        <p class="text-gray-400 text-sm mb-6">Full musical journey from aisle walk on Flute/Piano to celebratory Saxophone reception sets.</p>
 
                         <div class="mb-6 pb-6 border-b border-white/10">
-                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="1,650,000 UGX" data-usd="$450 USD">1,650,000 UGX</span>
-                            <span class="text-xs text-gray-400 block mt-1">starting rate for 3+ hours</span>
+                            <span class="text-3xl sm:text-4xl font-bold text-ivory price-display" data-ugx="UGX 950,000" data-usd="$270 USD">UGX 950,000</span>
+                            <span class="text-xs text-gray-400 block mt-1">3+ hours full event coverage</span>
                         </div>
 
                         <ul class="space-y-3 text-sm text-gray-300 mb-8">
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Ceremony + Cocktail Hour + Reception coverage</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>All 3 instruments featured across event stages</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Full PA sound system & mixer included</span>
-                            </li>
-                            <li class="flex items-start space-x-2.5">
-                                <span class="text-brass-400">✓</span>
-                                <span>Option to expand to Duo/Trio live band</span>
-                            </li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Ceremony, Cocktail Hour & Reception sets</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>All 3 instruments featured across your event</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Custom aisle & first-dance arrangements</span></li>
+                            <li class="flex items-start space-x-2.5"><span class="text-brass-400">✓</span><span>Full coordination with your MC / DJ</span></li>
                         </ul>
                     </div>
 
-                    <button onclick="selectPackageAndBook('gig', 'wedding_3hr')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
-                        Book Wedding / Gala Package
+                    <button type="button" onclick="selectPackageAndBook('gig', 'gig_3hr')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-brass-500 hover:text-midnight text-ivory font-semibold text-sm transition-all cursor-pointer">
+                        Select Wedding / Gala Package
                     </button>
                 </div>
-            </div>
-
-            <!-- Add-Ons Bar -->
-            <div class="mt-10 rounded-2xl bg-midnight/80 border border-white/10 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div>
-                    <h4 class="text-sm font-bold text-brass-400 uppercase tracking-wider">Optional Add-Ons</h4>
-                    <p class="text-xs sm:text-sm text-gray-300 mt-1">
-                        <strong>Lessons:</strong> In-home travel visit (<span class="price-display" data-ugx="+25,000 UGX" data-usd="+$7 USD">+25,000 UGX</span>/session) • 
-                        <strong>Gigs:</strong> Full PA System Rental (<span class="price-display" data-ugx="+250,000 UGX" data-usd="+$70 USD">+250,000 UGX</span>) • Duo/Accompanist (<span class="price-display" data-ugx="+450,000 UGX" data-usd="+$120 USD">+450,000 UGX</span>)
-                    </p>
-                </div>
-                <a href="#booking" class="text-xs font-semibold text-brass-400 hover:underline whitespace-nowrap">Configure in Calculator ↓</a>
             </div>
         </div>
     </section>
 
-    <!-- 3. "How It Works" Step-by-Step Section -->
+    <!-- 3. How It Works Workflow Timelines -->
     <section id="how-it-works" class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Simple & Seamless Process</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-4">How Booking Works</h2>
+                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Simple Step-by-Step Process</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-4">How It Works</h2>
                 <p class="text-gray-400 text-sm sm:text-base">
-                    Whether you're picking up an instrument for the first time or planning a flagship event, getting started takes less than two minutes.
+                    Fast confirmation via WhatsApp or Email and simple payment via MTN Mobile Money.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Left Column: Music Lessons Process -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Lessons Timeline -->
                 <div class="rounded-3xl bg-charcoal border border-white/10 p-8 sm:p-10">
                     <div class="flex items-center space-x-3 mb-8">
                         <div class="w-12 h-12 rounded-2xl bg-brass-500/15 border border-brass-500/30 flex items-center justify-center text-2xl">🎹</div>
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-ivory">For Music Lessons</h3>
-                            <p class="text-xs text-gray-400">4 steps from first inquiry to playing your favorite songs</p>
+                            <h3 class="font-serif text-2xl font-bold text-ivory">Music Lessons Workflow</h3>
+                            <p class="text-xs text-gray-400">4 easy steps to start your lessons</p>
                         </div>
                     </div>
 
                     <div class="space-y-8 relative before:absolute before:left-5 before:top-2 before:bottom-2 before:w-0.5 before:bg-white/10">
-                        <!-- Step 1 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-brass-500 text-midnight font-bold text-sm flex items-center justify-center shrink-0 z-10 shadow">1</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Pick Instrument & Package</h4>
-                                <p class="text-sm text-gray-400 mt-1">Choose Piano, Saxophone, or Flute, select your current skill level, and pick a single session or discounted monthly bundle.</p>
+                                <h4 class="font-bold text-ivory text-base">Choose Instrument & Package</h4>
+                                <p class="text-sm text-gray-400 mt-1">Select Piano, Saxophone, or Flute, pick your session duration or monthly bundle, and choose In-Person (Kampala) or Online (Zoom).</p>
                             </div>
                         </div>
-                        <!-- Step 2 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-slatecard border border-brass-500 text-brass-400 font-bold text-sm flex items-center justify-center shrink-0 z-10">2</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Choose Time & Mode (Online / In-Person)</h4>
-                                <p class="text-sm text-gray-400 mt-1">Select your preferred day and time slot. Learn via HD multi-angle Zoom/Meet or in person at the studio or your home.</p>
+                                <h4 class="font-bold text-ivory text-base">Send Booking Request</h4>
+                                <p class="text-sm text-gray-400 mt-1">Submit your booking details with one tap via WhatsApp or Email using the calculator below.</p>
                             </div>
                         </div>
-                        <!-- Step 3 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-slatecard border border-brass-500 text-brass-400 font-bold text-sm flex items-center justify-center shrink-0 z-10">3</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Confirm Slot & Pay Deposit</h4>
-                                <p class="text-sm text-gray-400 mt-1">Send your booking request via WhatsApp or Email. Receive instant confirmation and lock in your slot via Mobile Money, Bank Transfer, or Card.</p>
+                                <h4 class="font-bold text-ivory text-base">Confirm Slot & Pay via MTN MoMo</h4>
+                                <p class="text-sm text-gray-400 mt-1">Once your time slot is confirmed, send your fee to <strong class="text-brass-400">0776 040 227 (Mark Xander)</strong> via MTN Mobile Money to lock in your schedule.</p>
                             </div>
                         </div>
-                        <!-- Step 4 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-slatecard border border-brass-500 text-brass-400 font-bold text-sm flex items-center justify-center shrink-0 z-10">4</div>
                             <div>
                                 <h4 class="font-bold text-ivory text-base">Start Playing</h4>
-                                <p class="text-sm text-gray-400 mt-1">Receive your personalized warm-up guide and sheet music before Lesson 1, and start making real music from day one.</p>
+                                <p class="text-sm text-gray-400 mt-1">Receive your starter exercises and sheet music, and start playing real songs right from your first session.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Live Gigs Process -->
+                <!-- Live Gigs Timeline -->
                 <div class="rounded-3xl bg-charcoal border border-white/10 p-8 sm:p-10">
                     <div class="flex items-center space-x-3 mb-8">
                         <div class="w-12 h-12 rounded-2xl bg-brass-500/15 border border-brass-500/30 flex items-center justify-center text-2xl">🎷</div>
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-ivory">For Live Event Gigs</h3>
-                            <p class="text-xs text-gray-400">4 steps to unforgettable live music at your venue</p>
+                            <h3 class="font-serif text-2xl font-bold text-ivory">Live Event Gigs Workflow</h3>
+                            <p class="text-xs text-gray-400">4 easy steps to book live music for your event</p>
                         </div>
                     </div>
 
                     <div class="space-y-8 relative before:absolute before:left-5 before:top-2 before:bottom-2 before:w-0.5 before:bg-white/10">
-                        <!-- Step 1 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-brass-500 text-midnight font-bold text-sm flex items-center justify-center shrink-0 z-10 shadow">1</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Share Event Details</h4>
-                                <p class="text-sm text-gray-400 mt-1">Submit your event date, venue location, performance duration, and preferred instruments (Solo Sax/Flute/Keys or Duo/Band).</p>
+                                <h4 class="font-bold text-ivory text-base">Configure Event Details</h4>
+                                <p class="text-sm text-gray-400 mt-1">Select your event package (1-Hr Lounge, 2-Hr Headline, or 3+ Hr Wedding/Gala), preferred instrument lineup, date, and venue.</p>
                             </div>
                         </div>
-                        <!-- Step 2 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-slatecard border border-brass-500 text-brass-400 font-bold text-sm flex items-center justify-center shrink-0 z-10">2</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Custom Setlist & Quote</h4>
-                                <p class="text-sm text-gray-400 mt-1">Within 12 hours, receive date availability confirmation, an itemized quote, and a tailored setlist including your special song requests.</p>
+                                <h4 class="font-bold text-ivory text-base">Instant Quote & WhatsApp Inquiry</h4>
+                                <p class="text-sm text-gray-400 mt-1">Send your generated quote directly to Mark Xander on WhatsApp (+256 776 040 227) or Email to confirm date availability.</p>
                             </div>
                         </div>
-                        <!-- Step 3 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-slatecard border border-brass-500 text-brass-400 font-bold text-sm flex items-center justify-center shrink-0 z-10">3</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Secure Your Date</h4>
-                                <p class="text-sm text-gray-400 mt-1">A 50% booking retainer reserves your date exclusively on the performance calendar, with the balance due on or before event day.</p>
+                                <h4 class="font-bold text-ivory text-base">50% MTN MoMo Deposit</h4>
+                                <p class="text-sm text-gray-400 mt-1">Secure your event date exclusively on the calendar with a 50% retainer via MTN Mobile Money (<strong class="text-brass-400">0776 040 227</strong>).</p>
                             </div>
                         </div>
-                        <!-- Step 4 -->
                         <div class="relative flex items-start space-x-5">
                             <div class="w-10 h-10 rounded-full bg-slatecard border border-brass-500 text-brass-400 font-bold text-sm flex items-center justify-center shrink-0 z-10">4</div>
                             <div>
-                                <h4 class="font-bold text-ivory text-base">Soundcheck & Live Performance</h4>
-                                <p class="text-sm text-gray-400 mt-1">Arrival 60 minutes early for setup and soundcheck so your guests experience crisp, warm, unforgettable live music.</p>
+                                <h4 class="font-bold text-ivory text-base">Live Performance</h4>
+                                <p class="text-sm text-gray-400 mt-1">Early arrival for setup and soundcheck, followed by a tailored live performance featuring your special song requests.</p>
                             </div>
                         </div>
                     </div>
@@ -580,397 +489,304 @@
         </div>
     </section>
 
-    <!-- 4. Interactive Booking & Price Estimator Section -->
-    <section id="booking" class="py-20 bg-charcoal/80 border-y border-white/10">
+    <!-- 4. Interactive Repertoire & Sound Preview Section -->
+    <section id="repertoire" class="py-20 bg-charcoal/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Interactive Sound & Setlists</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-3">Repertoire & Sound Preview</h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Tap any instrument card below to play a live synthesized chord or melody preview, and explore genres taught in lessons and performed at events.
+                </p>
+            </div>
+
+            <!-- Interactive Tone.js Instrument Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Piano Card -->
+                <div class="rounded-3xl bg-slatecard border border-white/10 p-6 flex flex-col justify-between hover:border-brass-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl">🎹</span>
+                            <button type="button" onclick="playInstrumentPreview('piano')" class="px-4 py-2 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer">
+                                <span>▶ Play Piano Sample</span>
+                            </button>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-ivory mb-2">Piano & Keys</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                            Rich jazz voicings, contemporary gospel progressions, classical wedding pieces, and pop accompaniment.
+                        </p>
+                    </div>
+                    <p class="text-xs text-brass-400 font-medium">Sample Songs: All of Me • Clair de Lune • A Thousand Years • Sunday Morning</p>
+                </div>
+
+                <!-- Saxophone Card -->
+                <div class="rounded-3xl bg-slatecard border border-white/10 p-6 flex flex-col justify-between hover:border-brass-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl">🎷</span>
+                            <button type="button" onclick="playInstrumentPreview('sax')" class="px-4 py-2 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer">
+                                <span>▶ Play Sax Sample</span>
+                            </button>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-ivory mb-2">Saxophone (Alto & Tenor)</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                            Warm, expressive smooth jazz, high-energy Afrobeat hooks, soulful R&B ballads, and roaming crowd solos.
+                        </p>
+                    </div>
+                    <p class="text-xs text-brass-400 font-medium">Sample Songs: Essence • Careless Whisper • Fly Me to the Moon • Isn't She Lovely</p>
+                </div>
+
+                <!-- Flute Card -->
+                <div class="rounded-3xl bg-slatecard border border-white/10 p-6 flex flex-col justify-between hover:border-brass-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl">🎶</span>
+                            <button type="button" onclick="playInstrumentPreview('flute')" class="px-4 py-2 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer">
+                                <span>▶ Play Flute Sample</span>
+                            </button>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-ivory mb-2">Concert Flute</h3>
+                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">
+                            Crystal-clear melodic tone ideal for wedding ceremonies, serene lounge atmospheres, Bossa Nova, and classical repertoire.
+                        </p>
+                    </div>
+                    <p class="text-xs text-brass-400 font-medium">Sample Songs: Canon in D • Girl from Ipanema • Ave Maria • Autumn Leaves</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Instant Booking Calculator & Direct Submission Section -->
+    <section id="booking" class="py-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Instant Quote & Reservation</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-3">Book a Lesson or Live Gig</h2>
+                <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Instant Quote & Direct Booking</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2 mb-3">Book Mark Xander</h2>
                 <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
-                    Customize your options below to see an instant price estimate and generate a ready-to-send booking summary.
+                    Configure your lesson or event below to calculate your price and send your booking directly via WhatsApp or Email.
                 </p>
             </div>
 
             <div class="rounded-3xl bg-slatecard border border-white/10 shadow-2xl overflow-hidden">
-                <!-- Form Mode Toggle Header -->
-                <div class="grid grid-cols-2 border-b border-white/10 bg-midnight/60">
+                <!-- Service Type Selector Tabs -->
+                <div class="grid grid-cols-2 border-b border-white/10 bg-midnight/70">
                     <button type="button" id="form-tab-lesson" onclick="setBookingMode('lesson')" class="py-5 px-4 text-center font-bold text-sm sm:text-base bg-brass-500 text-midnight transition-all cursor-pointer">
-                        🎹 Book a Music Lesson
+                        🎓 Music Lesson Booking
                     </button>
                     <button type="button" id="form-tab-gig" onclick="setBookingMode('gig')" class="py-5 px-4 text-center font-bold text-sm sm:text-base text-gray-400 hover:text-ivory transition-all cursor-pointer">
-                        🎷 Book a Live Gig
+                        🎷 Live Event Gig Booking
                     </button>
                 </div>
 
-                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 sm:p-10 space-y-8">
-                    <!-- Dynamic Lesson Fields -->
-                    <div id="lesson-fields" class="space-y-6">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- Instrument Selection -->
-                            <div>
-                                <label for="lesson-instrument" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">1. Select Instrument</label>
-                                <select id="lesson-instrument" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="Piano">🎹 Piano / Keys</option>
-                                    <option value="Saxophone">🎷 Saxophone (Alto / Tenor)</option>
-                                    <option value="Flute">🎶 Concert Flute</option>
-                                    <option value="Multi-Instrument">✨ Multi-Instrument Combo</option>
-                                </select>
-                            </div>
-
-                            <!-- Package Selection -->
-                            <div>
-                                <label for="lesson-package" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">2. Lesson Package</label>
-                                <select id="lesson-package" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="bundle_4x60">Monthly Mastery Pack (4 × 60 Mins) — Best Value</option>
-                                    <option value="single_60">Single Deep-Dive Session (60 Mins)</option>
-                                    <option value="single_30">Single Starter / Trial Session (30 Mins)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- Skill Level -->
-                            <div>
-                                <label for="lesson-level" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">3. Current Skill Level</label>
-                                <select id="lesson-level" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="Complete Beginner">Complete Beginner (Never played)</option>
-                                    <option value="Beginner / Returning">Beginner / Returning Player</option>
-                                    <option value="Intermediate">Intermediate (Knows basics & scales)</option>
-                                    <option value="Advanced">Advanced (Improvisation & Performance)</option>
-                                </select>
-                            </div>
-
-                            <!-- Lesson Format -->
-                            <div>
-                                <label for="lesson-format" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">4. Lesson Format</label>
-                                <select id="lesson-format" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="online">Online Live Video (Zoom / Google Meet)</option>
-                                    <option value="studio">In-Person at Musician's Studio</option>
-                                    <option value="home_visit">In-Person Home Visit (+Travel Fee)</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dynamic Gig Fields (Hidden by default) -->
-                    <div id="gig-fields" class="hidden space-y-6">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- Event Type -->
-                            <div>
-                                <label for="gig-type" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">1. Event Type</label>
-                                <select id="gig-type" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="Wedding Ceremony / Reception">💍 Wedding (Ceremony / Cocktail / Reception)</option>
-                                    <option value="Corporate Gala / Dinner">🏢 Corporate Gala / Networking Event</option>
-                                    <option value="Private Party / Birthday">🥂 Private Party / Anniversary / Proposal</option>
-                                    <option value="Restaurant / Lounge Residency">🍸 Restaurant / Hotel / Lounge Set</option>
-                                </select>
-                            </div>
-
-                            <!-- Performance Package -->
-                            <div>
-                                <label for="gig-package" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">2. Performance Duration & Package</label>
-                                <select id="gig-package" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="solo_1hr">Cocktail & Lounge Set (1 Hour)</option>
-                                    <option value="headline_2hr" selected>Event Headline Show (2 Hours Multi-Instrument)</option>
-                                    <option value="wedding_3hr">Wedding & Gala Suite (3+ Hours All-Inclusive)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- Featured Instruments -->
-                            <div>
-                                <label for="gig-instruments" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">3. Featured Instrument Lineup</label>
-                                <select id="gig-instruments" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="Multi-Instrument (Sax, Flute & Piano)">✨ Multi-Instrument Showcase (Sax, Flute & Keys)</option>
-                                    <option value="Solo Saxophone">🎷 Solo Saxophone (with Pro Backing Tracks)</option>
-                                    <option value="Solo Piano">🎹 Solo Piano / Grand Keys</option>
-                                    <option value="Solo Flute">🎶 Solo Flute (Classical / Soul / Bossa)</option>
-                                </select>
-                            </div>
-
-                            <!-- Gig Add-ons -->
-                            <div>
-                                <label for="gig-addon" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">4. Sound & Band Add-Ons</label>
-                                <select id="gig-addon" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                                    <option value="none">Standard Setup (Venue PA or Small Portable Amp)</option>
-                                    <option value="pa_system">Add Full PA Sound System (+250,000 UGX / $70)</option>
-                                    <option value="duo_band">Add Live Accompanist / Duo (+450,000 UGX / $120)</option>
-                                    <option value="pa_and_duo">Full PA System + Live Duo (+700,000 UGX / $190)</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Common Date, Time & Contact Info -->
-                    <div class="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-                        <div>
-                            <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Preferred Date *</label>
-                            <input type="date" id="booking-date" required class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="booking-time" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Preferred Start Time *</label>
-                            <input type="time" id="booking-time" value="16:00" required class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="booking-location" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">City / Venue / Timezone</label>
-                            <input type="text" id="booking-location" placeholder="e.g., Kampala / Zoom (EAT)" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
-                        </div>
-                    </div>
-
+                <div class="p-6 sm:p-10 space-y-8">
+                    <!-- Row 1: Instrument & Package -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Your Full Name *</label>
-                            <input type="text" id="client-name" required placeholder="e.g., Sarah Namukasa" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                            <label for="calc-instrument" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">1. Select Instrument</label>
+                            <select id="calc-instrument" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                                <option value="Piano">🎹 Piano</option>
+                                <option value="Saxophone">🎷 Saxophone</option>
+                                <option value="Flute">🎶 Flute</option>
+                                <option value="Multi-Instrument Combo (Piano, Sax & Flute)">✨ Multi-Instrument Combo (Piano, Sax & Flute)</option>
+                            </select>
                         </div>
-                        <div>
-                            <label for="client-contact" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">WhatsApp Number or Email *</label>
-                            <input type="text" id="client-contact" required placeholder="e.g., +256 700 000 000" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+
+                        <!-- Lesson Packages Dropdown -->
+                        <div id="lesson-package-wrap">
+                            <label for="calc-lesson-package" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">2. Lesson Package</label>
+                            <select id="calc-lesson-package" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                                <option value="lesson_bundle" selected>4× 60-Min Monthly Bundle (UGX 280,000 / $85)</option>
+                                <option value="lesson_60">60-Min Standard Session (UGX 80,000 / $25)</option>
+                                <option value="lesson_30">30-Min Trial / Beginner (UGX 50,000 / $15)</option>
+                            </select>
+                        </div>
+
+                        <!-- Gig Packages Dropdown -->
+                        <div id="gig-package-wrap" class="hidden">
+                            <label for="calc-gig-package" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">2. Performance Package</label>
+                            <select id="calc-gig-package" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                                <option value="gig_2hr" selected>2-Hr Headline / Dinner Set (UGX 600,000 / $170)</option>
+                                <option value="gig_1hr">1-Hr Cocktail / Lounge Set (UGX 350,000 / $100)</option>
+                                <option value="gig_3hr">3+ Hr Wedding / Gala Experience (UGX 950,000 / $270)</option>
+                            </select>
                         </div>
                     </div>
 
-                    <div>
-                        <label for="booking-notes" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Musical Goals, Song Requests, or Notes</label>
-                        <textarea id="booking-notes" rows="3" placeholder="Tell me about songs you'd love to learn or the vibe/special songs for your event..." class="w-full px-4 py-3 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none"></textarea>
+                    <!-- Row 2: Date & Location -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="calc-date" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">3. Preferred Date</label>
+                            <input type="date" id="calc-date" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="calc-location" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">4. Location / Format</label>
+                            <select id="calc-location-preset" onchange="toggleCustomVenue()" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                                <option value="Kampala In-Person">📍 Kampala In-Person</option>
+                                <option value="Online / Zoom">💻 Online / Zoom (Worldwide)</option>
+                                <option value="Event Venue">🏛️ Specific Event Venue (Enter below)</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <!-- Live Estimated Total Bar -->
-                    <div class="rounded-2xl bg-midnight p-6 border border-brass-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <!-- Optional Venue Name Input (Shown when Event Venue is chosen or in Gig mode) -->
+                    <div id="venue-input-wrap" class="hidden">
+                        <label for="calc-venue-detail" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Venue Name / Area in Kampala</label>
+                        <input type="text" id="calc-venue-detail" placeholder="e.g., Serena Hotel, Speke Resort Munyonyo, Kololo..." class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                    </div>
+
+                    <!-- Row 3: Client Name & Notes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <span class="text-xs uppercase tracking-wider text-gray-400 block">Estimated Total</span>
-                            <div class="flex items-baseline space-x-3 mt-1">
-                                <span id="estimate-primary" class="text-2xl sm:text-3xl font-bold text-brass-400">350,000 UGX</span>
-                                <span id="estimate-secondary" class="text-sm text-gray-400">(≈ $95 USD)</span>
+                            <label for="calc-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">5. Your Name *</label>
+                            <input type="text" id="calc-name" placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="calc-notes" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">6. Song Requests / Skill Level / Notes</label>
+                            <input type="text" id="calc-notes" placeholder="e.g., Beginner, preferred time 4 PM, or wedding song request" class="w-full px-4 py-3.5 rounded-xl bg-midnight border border-white/15 text-ivory text-sm focus:border-brass-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Validation Banner (Replaces browser alert) -->
+                    <div id="form-warning" class="hidden rounded-xl bg-red-500/15 border border-red-500/40 px-4 py-3 text-xs sm:text-sm text-red-200">
+                        Please enter your name before sending your booking request.
+                    </div>
+
+                    <!-- Real-Time Total & Payment Confirmation Info Box -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-white/10">
+                        <!-- Left: Estimated Total (5 Cols) -->
+                        <div class="lg:col-span-5 rounded-2xl bg-midnight p-6 border border-brass-500/40 flex flex-col justify-center">
+                            <span class="text-xs uppercase tracking-wider text-gray-400">Estimated Total</span>
+                            <div class="mt-1">
+                                <span id="estimate-primary" class="text-3xl font-bold text-brass-400 block">UGX 280,000</span>
+                                <span id="estimate-secondary" class="text-xs text-gray-400 mt-1 block">(≈ $85 USD)</span>
                             </div>
-                            <p id="estimate-note" class="text-xs text-gray-400 mt-1">No payment charged yet — confirm availability first.</p>
+                            <p id="estimate-deposit-note" class="text-xs text-gray-300 mt-3 pt-3 border-t border-white/10">
+                                Full fee or agreed deposit payable via MTN MoMo once slot is confirmed.
+                            </p>
                         </div>
 
-                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-sm sm:text-base transition-all shadow-lg cursor-pointer">
-                            Generate Booking Summary
+                        <!-- Right: Payment & Confirmation Info Box (7 Cols) -->
+                        <div class="lg:col-span-7 rounded-2xl bg-midnight/90 p-6 border border-brass-500/30 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brass-400">Payment & Confirmation Info</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 text-[11px] font-bold">MTN Mobile Money</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3 bg-slatecard/90 rounded-xl p-3.5 border border-white/10 my-3">
+                                    <div>
+                                        <p class="text-[11px] text-gray-400">MTN MoMo Number & Registered Name</p>
+                                        <p class="text-base sm:text-lg font-bold text-ivory tracking-wide">0776 040 227 <span class="text-xs font-normal text-brass-400">(Mark Xander)</span></p>
+                                    </div>
+                                    <button type="button" id="copy-momo-btn" onclick="copyMomoNumber()" class="px-3.5 py-2 rounded-lg bg-brass-500/20 hover:bg-brass-500 text-brass-400 hover:text-midnight border border-brass-500/40 text-xs font-bold transition-all cursor-pointer">
+                                        Copy MoMo Number
+                                    </button>
+                                </div>
+
+                                <p class="text-xs text-gray-300 leading-relaxed">
+                                    <strong>How it works:</strong> First send your booking request below via WhatsApp or Email. Once Mark Xander confirms your date/time availability, complete your MTN MoMo deposit/payment to <strong class="text-ivory">0776 040 227</strong> to lock in your slot.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Submission Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <button type="button" onclick="submitBooking('whatsapp')" class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-midnight font-bold text-base transition-all shadow-lg flex items-center justify-center space-x-2.5 cursor-pointer">
+                            <span>💬 Book via WhatsApp</span>
+                        </button>
+
+                        <button type="button" onclick="submitBooking('email')" class="w-full py-4 px-6 rounded-2xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-base transition-all shadow-lg flex items-center justify-center space-x-2.5 cursor-pointer">
+                            <span>✉️ Book via Email</span>
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. Audio / Repertoire Preview & FAQ Section -->
-    <section id="repertoire" class="py-20">
+    <!-- Footer with Direct Clickable Contacts -->
+    <footer class="bg-midnight border-t border-white/10 py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                <!-- Repertoire & Interactive Sound Sample Preview (7 Cols) -->
-                <div class="lg:col-span-7">
-                    <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Curated Musicality</span>
-                    <h2 class="font-serif text-3xl font-bold text-ivory mt-2 mb-4">Sample Repertoire & Sound</h2>
-                    <p class="text-gray-400 text-sm mb-8">
-                        Tap any instrument below to hear a synthesized tonal chord preview, or explore popular genres available for both student lessons and live event setlists.
-                    </p>
-
-                    <!-- Interactive Synth Preview Buttons (Tone.js) -->
-                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
-                        <button type="button" onclick="playInstrumentPreview('piano')" class="p-4 rounded-2xl bg-slatecard hover:bg-white/10 border border-white/10 hover:border-brass-500/50 text-center transition-all group cursor-pointer">
-                            <span class="text-2xl block mb-1 group-hover:scale-110 transition-transform">🎹</span>
-                            <span class="text-xs sm:text-sm font-bold text-ivory block">Grand Piano</span>
-                            <span class="text-[11px] text-brass-400 mt-1 inline-flex items-center">▶ Preview Chord</span>
-                        </button>
-                        <button type="button" onclick="playInstrumentPreview('sax')" class="p-4 rounded-2xl bg-slatecard hover:bg-white/10 border border-white/10 hover:border-brass-500/50 text-center transition-all group cursor-pointer">
-                            <span class="text-2xl block mb-1 group-hover:scale-110 transition-transform">🎷</span>
-                            <span class="text-xs sm:text-sm font-bold text-ivory block">Warm Brass Sax</span>
-                            <span class="text-[11px] text-brass-400 mt-1 inline-flex items-center">▶ Preview Riff</span>
-                        </button>
-                        <button type="button" onclick="playInstrumentPreview('flute')" class="p-4 rounded-2xl bg-slatecard hover:bg-white/10 border border-white/10 hover:border-brass-500/50 text-center transition-all group cursor-pointer">
-                            <span class="text-2xl block mb-1 group-hover:scale-110 transition-transform">🎶</span>
-                            <span class="text-xs sm:text-sm font-bold text-ivory block">Concert Flute</span>
-                            <span class="text-[11px] text-brass-400 mt-1 inline-flex items-center">▶ Preview Melody</span>
-                        </button>
-                    </div>
-
-                    <!-- Genre Cards -->
-                    <div class="space-y-4">
-                        <div class="p-5 rounded-2xl bg-charcoal border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h4 class="font-bold text-ivory text-base">Smooth Jazz & Bossa Nova</h4>
-                                <p class="text-xs text-gray-400 mt-1">Fly Me to the Moon • Autumn Leaves • The Girl from Ipanema • Misty • Take Five</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brass-500/15 text-brass-400 text-xs font-semibold self-start sm:self-center">Sax / Flute / Piano</span>
-                        </div>
-
-                        <div class="p-5 rounded-2xl bg-charcoal border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h4 class="font-bold text-ivory text-base">Afrobeat, Soul & Contemporary R&B</h4>
-                                <p class="text-xs text-gray-400 mt-1">Essence • Love Nwantiti • All of Me • Isn't She Lovely • Golden Hour • Sunday Morning</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brass-500/15 text-brass-400 text-xs font-semibold self-start sm:self-center">Sax & Keys</span>
-                        </div>
-
-                        <div class="p-5 rounded-2xl bg-charcoal border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h4 class="font-bold text-ivory text-base">Classical & Wedding Ceremony Essentials</h4>
-                                <p class="text-xs text-gray-400 mt-1">Canon in D • Clair de Lune • Ave Maria • A Thousand Years • Nocturne Op. 9 No. 2</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brass-500/15 text-brass-400 text-xs font-semibold self-start sm:self-center">Flute & Piano</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Frequently Asked Questions (5 Cols) -->
-                <div id="faq" class="lg:col-span-5">
-                    <span class="text-brass-400 text-xs font-bold uppercase tracking-widest">Good to Know</span>
-                    <h2 class="font-serif text-3xl font-bold text-ivory mt-2 mb-6">Frequently Asked Questions</h2>
-
-                    <div class="space-y-4">
-                        <details class="group rounded-2xl bg-slatecard border border-white/10 p-5 open:border-brass-500/40" open>
-                            <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-ivory cursor-pointer list-none">
-                                <span>Do I need my own instrument for lessons?</span>
-                                <span class="text-brass-400 group-open:rotate-180 transition-transform">▼</span>
-                            </summary>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-3 leading-relaxed">
-                                For in-studio lessons, a weighted digital piano is available on-site. For Saxophone and Flute, students should bring their own instrument for hygiene reasons—I'm happy to guide you on affordable student rentals or beginner purchases before your first lesson!
-                            </p>
-                        </details>
-
-                        <details class="group rounded-2xl bg-slatecard border border-white/10 p-5 open:border-brass-500/40">
-                            <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-ivory cursor-pointer list-none">
-                                <span>What is your cancellation & rescheduling policy?</span>
-                                <span class="text-brass-400 group-open:rotate-180 transition-transform">▼</span>
-                            </summary>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-3 leading-relaxed">
-                                <strong>Lessons:</strong> Reschedule free of charge with at least 24 hours' notice.<br>
-                                <strong>Live Gigs:</strong> The 50% booking retainer secures your date; date postponements are accommodated whenever my calendar permits.
-                            </p>
-                        </details>
-
-                        <details class="group rounded-2xl bg-slatecard border border-white/10 p-5 open:border-brass-500/40">
-                            <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-ivory cursor-pointer list-none">
-                                <span>Are travel fees included for gigs & home lessons?</span>
-                                <span class="text-brass-400 group-open:rotate-180 transition-transform">▼</span>
-                            </summary>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-3 leading-relaxed">
-                                Standard gig rates include travel within central Kampala. Events outside city limits or upcountry destinations include a transparent fuel/accommodation quote agreed upon upfront.
-                            </p>
-                        </details>
-
-                        <details class="group rounded-2xl bg-slatecard border border-white/10 p-5 open:border-brass-500/40">
-                            <summary class="flex items-center justify-between font-semibold text-sm sm:text-base text-ivory cursor-pointer list-none">
-                                <span>Can you learn a specific song for my event?</span>
-                                <span class="text-brass-400 group-open:rotate-180 transition-transform">▼</span>
-                            </summary>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-3 leading-relaxed">
-                                Absolutely! Every gig package includes 1 to 3 custom song requests (such as your wedding aisle song or first dance) arranged specifically for Saxophone, Flute, or Piano.
-                            </p>
-                        </details>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-midnight border-t border-white/10 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-brass-500 flex items-center justify-center text-midnight font-serif font-bold text-lg">♪</div>
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10">
                 <div>
-                    <span class="font-serif text-lg font-bold text-ivory">Aurelia Brass & Keys</span>
-                    <p class="text-xs text-gray-400">Piano • Saxophone • Flute Instruction & Live Performance</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-brass-500 flex items-center justify-center text-midnight font-serif font-bold text-lg">MX</div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-ivory">Mark Xander Music</span>
+                            <p class="text-xs text-gray-400">Piano • Saxophone • Flute Lessons & Live Performances</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Links -->
+                <div class="flex flex-wrap gap-3 sm:gap-4">
+                    <a href="https://wa.me/256776040227" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slatecard hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-ivory font-medium flex items-center space-x-2 transition-all">
+                        <span class="text-[#25D366]">●</span>
+                        <span>WhatsApp: +256 776 040 227</span>
+                    </a>
+                    <a href="tel:+256776040227" class="px-4 py-2.5 rounded-xl bg-slatecard hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-ivory font-medium flex items-center space-x-2 transition-all">
+                        <span class="text-brass-400">📞</span>
+                        <span>Call / MTN MoMo: 0776 040 227</span>
+                    </a>
+                    <a href="mailto:markxander96@gmail.com" class="px-4 py-2.5 rounded-xl bg-slatecard hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-ivory font-medium flex items-center space-x-2 transition-all">
+                        <span class="text-brass-400">✉️</span>
+                        <span>markxander96@gmail.com</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-400">
-                <a href="#pricing" class="hover:text-brass-400 transition-colors">Rates</a>
-                <a href="#how-it-works" class="hover:text-brass-400 transition-colors">How It Works</a>
-                <a href="#repertoire" class="hover:text-brass-400 transition-colors">Repertoire</a>
-                <a href="#booking" class="hover:text-brass-400 transition-colors">Book Online</a>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>© 2026 Mark Xander Music. Kampala, Uganda & Worldwide Online.</p>
+                <div class="flex space-x-6">
+                    <a href="#pricing" class="hover:text-brass-400 transition-colors">Rates</a>
+                    <a href="#how-it-works" class="hover:text-brass-400 transition-colors">How It Works</a>
+                    <a href="#repertoire" class="hover:text-brass-400 transition-colors">Repertoire</a>
+                    <a href="#booking" class="hover:text-brass-400 transition-colors">Book Now</a>
+                </div>
             </div>
-
-            <p class="text-xs text-gray-500">© 2026 Aurelia Brass & Keys. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Booking Confirmation Modal (No browser alert() used!) -->
-    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-slatecard border border-brass-500/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
-            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 flex items-center justify-center cursor-pointer" aria-label="Close modal">✕</button>
-
-            <div class="w-12 h-12 rounded-2xl bg-brass-500/20 text-brass-400 flex items-center justify-center text-2xl mb-4">✓</div>
-            <h3 class="font-serif text-2xl font-bold text-ivory">Booking Summary Ready!</h3>
-            <p class="text-xs sm:text-sm text-gray-400 mt-1 mb-5">
-                Your customized quote and booking details are formatted below. Send it directly via WhatsApp or Email to lock in your date.
-            </p>
-
-            <!-- Formatted Summary Box -->
-            <div class="bg-midnight rounded-2xl p-4 border border-white/10 mb-6">
-                <pre id="summary-text" class="text-xs sm:text-sm text-gray-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
-            </div>
-
-            <!-- Action Buttons: WhatsApp, Email, Copy -->
-            <div class="space-y-3">
-                <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-midnight font-bold text-sm flex items-center justify-center space-x-2 transition-all">
-                    <span>Send via WhatsApp</span>
-                </a>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <a id="email-link" href="#" class="py-3 px-4 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight font-bold text-xs sm:text-sm text-center transition-all">
-                        Send via Email
-                    </a>
-                    <button type="button" onclick="copyBookingSummary()" id="copy-btn" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-ivory font-semibold text-xs sm:text-sm transition-all cursor-pointer">
-                        Copy Summary
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- JavaScript Application Logic -->
+    <!-- JavaScript Logic -->
     <script>
-        // --- State Management ---
-        let currentCurrency = 'UGX';
-        let bookingMode = 'lesson'; // 'lesson' or 'gig'
+        // Musician Contact Constants
+        const WHATSAPP_NUMBER = '256776040227';
+        const MOMO_DISPLAY = '0776 040 227';
+        const EMAIL_ADDRESS = 'markxander96@gmail.com';
 
-        // Pricing Rate Table (UGX & USD)
-        const RATES = {
-            lessons: {
-                single_30: { label: 'Single Starter Session (30 Mins)', ugx: 55000, usd: 15 },
-                single_60: { label: 'Single Deep-Dive Session (60 Mins)', ugx: 100000, usd: 28 },
-                bundle_4x60: { label: 'Monthly Mastery Pack (4 × 60 Mins)', ugx: 350000, usd: 95 }
-            },
-            lessonAddons: {
-                online: { label: 'Online Video (Zoom/Meet)', ugx: 0, usd: 0 },
-                studio: { label: 'In-Person Studio', ugx: 0, usd: 0 },
-                home_visit: { label: 'In-Person Home Visit', ugx: 25000, usd: 7, perSession: true }
-            },
-            gigs: {
-                solo_1hr: { label: 'Cocktail & Lounge Set (1 Hour)', ugx: 550000, usd: 150 },
-                headline_2hr: { label: 'Event Headline Show (2 Hours)', ugx: 1000000, usd: 275 },
-                wedding_3hr: { label: 'Wedding & Gala Suite (3+ Hours)', ugx: 1650000, usd: 450 }
-            },
-            gigAddons: {
-                none: { label: 'Standard Setup', ugx: 0, usd: 0 },
-                pa_system: { label: 'Full PA Sound System', ugx: 250000, usd: 70 },
-                duo_band: { label: 'Live Accompanist / Duo', ugx: 450000, usd: 120 },
-                pa_and_duo: { label: 'Full PA System + Live Duo', ugx: 700000, usd: 190 }
-            }
+        // App State
+        let currentCurrency = 'UGX';
+        let currentMode = 'lesson'; // 'lesson' or 'gig'
+
+        // Pricing Rate Table
+        const PACKAGES = {
+            lesson_30: { label: '30-Min Trial / Beginner Lesson', ugx: 50000, usd: 15 },
+            lesson_60: { label: '60-Min Standard Lesson', ugx: 80000, usd: 25 },
+            lesson_bundle: { label: '4× 60-Min Monthly Lesson Bundle', ugx: 280000, usd: 85 },
+            gig_1hr: { label: '1-Hr Cocktail / Lounge Set', ugx: 350000, usd: 100 },
+            gig_2hr: { label: '2-Hr Headline / Dinner Set', ugx: 600000, usd: 170 },
+            gig_3hr: { label: '3+ Hr Wedding / Gala Experience', ugx: 950000, usd: 270 }
         };
 
-        // Initialize default date to tomorrow
+        // Initialize Default Date (Tomorrow) & Estimate
         window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('calc-date');
             const tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
-            const dateInput = document.getElementById('booking-date');
-            if (dateInput) {
-                dateInput.valueAsDate = tomorrow;
-                dateInput.min = new Date().toISOString().split('T')[0];
-            }
+            dateInput.valueAsDate = tomorrow;
+            dateInput.min = new Date().toISOString().split('T')[0];
             calculateEstimate();
         });
 
-        // Mobile Navigation Toggle
+        // Toggle Mobile Menu
         function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        // Currency Switcher (UGX / USD)
+        // Dual-Currency Switcher (UGX / USD)
         function setCurrency(currency) {
             currentCurrency = currency;
             const btnUgx = document.getElementById('btn-ugx');
@@ -984,16 +800,15 @@
                 btnUgx.className = 'px-2.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer';
             }
 
-            // Update all static price cards
+            // Update all price cards across the page
             document.querySelectorAll('.price-display').forEach(el => {
                 el.textContent = currency === 'UGX' ? el.dataset.ugx : el.dataset.usd;
             });
 
-            // Recalculate form estimate
             calculateEstimate();
         }
 
-        // Switch Pricing Cards Tab (Lessons vs Gigs)
+        // Switch Pricing Section Tabs
         function switchPricingTab(tab) {
             const lessonsGrid = document.getElementById('pricing-lessons');
             const gigsGrid = document.getElementById('pricing-gigs');
@@ -1003,226 +818,192 @@
             if (tab === 'lessons') {
                 lessonsGrid.classList.remove('hidden');
                 gigsGrid.classList.add('hidden');
-                tabLessons.className = 'px-6 py-3 rounded-xl text-sm font-bold bg-brass-500 text-midnight transition-all cursor-pointer';
-                tabGigs.className = 'px-6 py-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer';
+                tabLessons.className = 'px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-brass-500 text-midnight transition-all cursor-pointer';
+                tabGigs.className = 'px-5 sm:px-6 py-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer';
             } else {
                 gigsGrid.classList.remove('hidden');
                 lessonsGrid.classList.add('hidden');
-                tabGigs.className = 'px-6 py-3 rounded-xl text-sm font-bold bg-brass-500 text-midnight transition-all cursor-pointer';
-                tabLessons.className = 'px-6 py-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer';
+                tabGigs.className = 'px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-brass-500 text-midnight transition-all cursor-pointer';
+                tabLessons.className = 'px-5 sm:px-6 py-3 rounded-xl text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer';
             }
         }
 
-        // Jump to booking section with preselected mode
+        // Jump to Booking Form from Hero
         function jumpToBooking(mode) {
             setBookingMode(mode);
             document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Preselect a specific package from Pricing Cards & scroll to form
+        // Select Package from Pricing Card & Scroll to Form
         function selectPackageAndBook(mode, packageKey) {
             setBookingMode(mode);
             if (mode === 'lesson') {
-                document.getElementById('lesson-package').value = packageKey;
+                document.getElementById('calc-lesson-package').value = packageKey;
             } else {
-                document.getElementById('gig-package').value = packageKey;
+                document.getElementById('calc-gig-package').value = packageKey;
             }
             calculateEstimate();
             document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Set Booking Form Mode ('lesson' or 'gig')
+        // Toggle Booking Form Mode (Lesson vs Gig)
         function setBookingMode(mode) {
-            bookingMode = mode;
-            const lessonFields = document.getElementById('lesson-fields');
-            const gigFields = document.getElementById('gig-fields');
+            currentMode = mode;
             const tabLesson = document.getElementById('form-tab-lesson');
             const tabGig = document.getElementById('form-tab-gig');
+            const lessonWrap = document.getElementById('lesson-package-wrap');
+            const gigWrap = document.getElementById('gig-package-wrap');
+            const locationSelect = document.getElementById('calc-location-preset');
 
             if (mode === 'lesson') {
-                lessonFields.classList.remove('hidden');
-                gigFields.classList.add('hidden');
                 tabLesson.className = 'py-5 px-4 text-center font-bold text-sm sm:text-base bg-brass-500 text-midnight transition-all cursor-pointer';
                 tabGig.className = 'py-5 px-4 text-center font-bold text-sm sm:text-base text-gray-400 hover:text-ivory transition-all cursor-pointer';
+                lessonWrap.classList.remove('hidden');
+                gigWrap.classList.add('hidden');
+                if (locationSelect.value === 'Event Venue') {
+                    locationSelect.value = 'Kampala In-Person';
+                }
             } else {
-                gigFields.classList.remove('hidden');
-                lessonFields.classList.add('hidden');
                 tabGig.className = 'py-5 px-4 text-center font-bold text-sm sm:text-base bg-brass-500 text-midnight transition-all cursor-pointer';
                 tabLesson.className = 'py-5 px-4 text-center font-bold text-sm sm:text-base text-gray-400 hover:text-ivory transition-all cursor-pointer';
+                gigWrap.classList.remove('hidden');
+                lessonWrap.classList.add('hidden');
+                locationSelect.value = 'Event Venue';
             }
+            toggleCustomVenue();
             calculateEstimate();
         }
 
-        // Format numbers cleanly
-        function formatUGX(amount) {
-            return amount.toLocaleString('en-US') + ' UGX';
-        }
-        function formatUSD(amount) {
-            return '$' + amount.toLocaleString('en-US') + ' USD';
-        }
-
-        // Real-Time Price Estimator
-        function calculateEstimate() {
-            let totalUGX = 0;
-            let totalUSD = 0;
-            let noteText = 'No payment charged yet — confirm availability first.';
-
-            if (bookingMode === 'lesson') {
-                const pkgKey = document.getElementById('lesson-package').value;
-                const formatKey = document.getElementById('lesson-format').value;
-                const pkg = RATES.lessons[pkgKey];
-                const addon = RATES.lessonAddons[formatKey];
-
-                const sessionMultiplier = pkgKey === 'bundle_4x60' ? 4 : 1;
-                totalUGX = pkg.ugx + (addon.ugx * sessionMultiplier);
-                totalUSD = pkg.usd + (addon.usd * sessionMultiplier);
-
-                if (formatKey === 'home_visit') {
-                    noteText = `Includes in-home travel fee (${sessionMultiplier} session${sessionMultiplier > 1 ? 's' : ''}).`;
-                }
+        // Show/Hide Custom Venue Text Field
+        function toggleCustomVenue() {
+            const loc = document.getElementById('calc-location-preset').value;
+            const venueWrap = document.getElementById('venue-input-wrap');
+            if (loc === 'Event Venue' || currentMode === 'gig') {
+                venueWrap.classList.remove('hidden');
             } else {
-                const pkgKey = document.getElementById('gig-package').value;
-                const addonKey = document.getElementById('gig-addon').value;
-                const pkg = RATES.gigs[pkgKey];
-                const addon = RATES.gigAddons[addonKey];
-
-                totalUGX = pkg.ugx + addon.ugx;
-                totalUSD = pkg.usd + addon.usd;
-                noteText = '50% retainer secures your event date upon availability check.';
+                venueWrap.classList.add('hidden');
             }
+        }
+
+        // Calculate & Display Real-Time Estimate
+        function calculateEstimate() {
+            const pkgKey = currentMode === 'lesson'
+                ? document.getElementById('calc-lesson-package').value
+                : document.getElementById('calc-gig-package').value;
+
+            const pkg = PACKAGES[pkgKey];
+            const ugxText = `UGX ${pkg.ugx.toLocaleString('en-US')}`;
+            const usdText = `$${pkg.usd.toLocaleString('en-US')} USD`;
 
             const primaryEl = document.getElementById('estimate-primary');
             const secondaryEl = document.getElementById('estimate-secondary');
-            const noteEl = document.getElementById('estimate-note');
+            const depositNoteEl = document.getElementById('estimate-deposit-note');
 
             if (currentCurrency === 'UGX') {
-                primaryEl.textContent = formatUGX(totalUGX);
-                secondaryEl.textContent = `(≈ ${formatUSD(totalUSD)})`;
+                primaryEl.textContent = ugxText;
+                secondaryEl.textContent = `(≈ ${usdText})`;
             } else {
-                primaryEl.textContent = formatUSD(totalUSD);
-                secondaryEl.textContent = `(≈ ${formatUGX(totalUGX)})`;
-            }
-            noteEl.textContent = noteText;
-
-            return { totalUGX, totalUSD };
-        }
-
-        // Handle Form Submission & Generate Shareable Summary Modal
-        function handleBookingSubmit(event) {
-            event.preventDefault();
-
-            const name = document.getElementById('client-name').value.trim();
-            const contact = document.getElementById('client-contact').value.trim();
-            const date = document.getElementById('booking-date').value;
-            const time = document.getElementById('booking-time').value;
-            const location = document.getElementById('booking-location').value.trim() || 'Not specified';
-            const notes = document.getElementById('booking-notes').value.trim() || 'None';
-            const { totalUGX, totalUSD } = calculateEstimate();
-            const priceString = currentCurrency === 'UGX'
-                ? `${formatUGX(totalUGX)} (≈ ${formatUSD(totalUSD)})`
-                : `${formatUSD(totalUSD)} (≈ ${formatUGX(totalUGX)})`;
-
-            let summary = '';
-
-            if (bookingMode === 'lesson') {
-                const instrument = document.getElementById('lesson-instrument').value;
-                const pkgKey = document.getElementById('lesson-package').value;
-                const level = document.getElementById('lesson-level').value;
-                const formatKey = document.getElementById('lesson-format').value;
-
-                summary = `🎵 NEW MUSIC LESSON BOOKING REQUEST\n` +
-                          `----------------------------------\n` +
-                          `• Student: ${name}\n` +
-                          `• Contact: ${contact}\n` +
-                          `• Instrument: ${instrument}\n` +
-                          `• Package: ${RATES.lessons[pkgKey].label}\n` +
-                          `• Skill Level: ${level}\n` +
-                          `• Format: ${RATES.lessonAddons[formatKey].label}\n` +
-                          `• Preferred Date/Time: ${date} at ${time}\n` +
-                          `• Location/Timezone: ${location}\n` +
-                          `• Estimated Total: ${priceString}\n` +
-                          `• Notes: ${notes}`;
-            } else {
-                const eventType = document.getElementById('gig-type').value;
-                const pkgKey = document.getElementById('gig-package').value;
-                const instruments = document.getElementById('gig-instruments').value;
-                const addonKey = document.getElementById('gig-addon').value;
-
-                summary = `🎷 NEW LIVE GIG BOOKING INQUIRY\n` +
-                          `----------------------------------\n` +
-                          `• Client: ${name}\n` +
-                          `• Contact: ${contact}\n` +
-                          `• Event Type: ${eventType}\n` +
-                          `• Package: ${RATES.gigs[pkgKey].label}\n` +
-                          `• Lineup: ${instruments}\n` +
-                          `• Add-Ons: ${RATES.gigAddons[addonKey].label}\n` +
-                          `• Event Date/Time: ${date} at ${time}\n` +
-                          `• Venue / City: ${location}\n` +
-                          `• Estimated Quote: ${priceString}\n` +
-                          `• Special Requests: ${notes}`;
+                primaryEl.textContent = usdText;
+                secondaryEl.textContent = `(≈ ${ugxText})`;
             }
 
-            // Populate Modal
-            document.getElementById('summary-text').textContent = summary;
+            if (currentMode === 'gig') {
+                const halfUgx = Math.round(pkg.ugx * 0.5).toLocaleString('en-US');
+                const halfUsd = Math.round(pkg.usd * 0.5).toLocaleString('en-US');
+                depositNoteEl.textContent = currentCurrency === 'UGX'
+                    ? `50% booking deposit (UGX ${halfUgx}) via MTN MoMo secures your event date.`
+                    : `50% booking deposit ($${halfUsd} USD) via MTN MoMo secures your event date.`;
+            } else {
+                depositNoteEl.textContent = 'Confirm slot availability first, then complete payment via MTN MoMo.';
+            }
 
-            // Configure WhatsApp & Email deep links (Replace placeholder number/email with your real contact details)
-            const encodedText = encodeURIComponent(summary);
-            const phonePlaceholder = '256700000000'; // Replace with your WhatsApp business number
-            const emailPlaceholder = 'bookings@aureliabrasskeys.com'; // Replace with your booking email
-
-            document.getElementById('whatsapp-link').href = `https://wa.me/${phonePlaceholder}?text=${encodedText}`;
-            document.getElementById('email-link').href = `mailto:${emailPlaceholder}?subject=${encodeURIComponent('New Music Booking Request - ' + name)}&body=${encodedText}`;
-
-            // Show Modal
-            const modal = document.getElementById('confirmation-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            return { pkg, ugxText, usdText };
         }
 
-        function closeModal() {
-            const modal = document.getElementById('confirmation-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Safe Clipboard Copy using execCommand fallback
-        function copyBookingSummary() {
-            const text = document.getElementById('summary-text').textContent;
+        // Copy MTN MoMo Number with Visual Feedback
+        function copyMomoNumber() {
             const textarea = document.createElement('textarea');
-            textarea.value = text;
+            textarea.value = '0776040227';
             textarea.style.position = 'fixed';
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
             textarea.select();
             try {
                 document.execCommand('copy');
-                const copyBtn = document.getElementById('copy-btn');
-                copyBtn.textContent = 'Copied ✓';
+                const btn = document.getElementById('copy-momo-btn');
+                btn.textContent = 'Copied 0776040227 ✓';
+                btn.classList.add('bg-brass-500', 'text-midnight');
                 setTimeout(() => {
-                    copyBtn.textContent = 'Copy Summary';
-                }, 2000);
+                    btn.textContent = 'Copy MoMo Number';
+                    btn.classList.remove('bg-brass-500', 'text-midnight');
+                }, 2500);
             } catch (err) {
-                console.error('Copy failed', err);
+                console.error('Failed to copy:', err);
             }
             document.body.removeChild(textarea);
         }
 
-        // Synthesized Instrument Tonal Previews via Tone.js (Zero external audio files needed)
+        // Format and Send Booking via WhatsApp or Email
+        function submitBooking(channel) {
+            const nameInput = document.getElementById('calc-name');
+            const warningEl = document.getElementById('form-warning');
+            const clientName = nameInput.value.trim();
+
+            if (!clientName) {
+                warningEl.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+            warningEl.classList.add('hidden');
+
+            const serviceLabel = currentMode === 'lesson' ? 'Music Lesson' : 'Live Event Gig';
+            const instrument = document.getElementById('calc-instrument').value;
+            const date = document.getElementById('calc-date').value || 'Flexible';
+            const locationPreset = document.getElementById('calc-location-preset').value;
+            const venueDetail = document.getElementById('calc-venue-detail').value.trim();
+            const locationFull = venueDetail ? `${locationPreset} (${venueDetail})` : locationPreset;
+            const notes = document.getElementById('calc-notes').value.trim() || 'None';
+            const { pkg, ugxText, usdText } = calculateEstimate();
+            const priceFormatted = currentCurrency === 'UGX'
+                ? `${ugxText} (≈ ${usdText})`
+                : `${usdText} (≈ ${ugxText})`;
+
+            const message =
+                `Hello Mark Xander Music! I would like to make a booking:\n\n` +
+                `• Service: ${serviceLabel}\n` +
+                `• Instrument: ${instrument}\n` +
+                `• Package: ${pkg.label}\n` +
+                `• Preferred Date: ${date}\n` +
+                `• Location: ${locationFull}\n` +
+                `• Client Name: ${clientName}\n` +
+                `• Notes / Requests: ${notes}\n` +
+                `• Estimated Total: ${priceFormatted}\n\n` +
+                `Please confirm availability so I can complete my MTN MoMo payment to ${MOMO_DISPLAY}.`;
+
+            if (channel === 'whatsapp') {
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                const subject = encodeURIComponent(`${serviceLabel} Booking Inquiry - ${clientName}`);
+                const body = encodeURIComponent(message);
+                window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+            }
+        }
+
+        // Synthesized Instrument Previews using Tone.js
         async function playInstrumentPreview(instrument) {
             try {
                 await Tone.start();
                 const now = Tone.now();
 
                 if (instrument === 'piano') {
-                    // Warm Jazz Major 9th Piano Chord
                     const synth = new Tone.PolySynth(Tone.Synth, {
                         oscillator: { type: 'triangle' },
-                        envelope: { attack: 0.02, decay: 0.4, sustain: 0.3, release: 1.5 }
+                        envelope: { attack: 0.02, decay: 0.35, sustain: 0.3, release: 1.4 }
                     }).toDestination();
                     synth.volume.value = -8;
-                    synth.triggerAttackRelease(['C4', 'E4', 'G4', 'B4', 'D5'], '1.5n', now);
+                    synth.triggerAttackRelease(['D4', 'F#4', 'A4', 'C#5', 'E5'], '1.5n', now);
                 } else if (instrument === 'sax') {
-                    // Soulful Brass-like Saxophone Riff
                     const synth = new Tone.MonoSynth({
                         oscillator: { type: 'sawtooth' },
                         filter: { Q: 2, type: 'lowpass', rolloff: -24 },
@@ -1230,24 +1011,23 @@
                         filterEnvelope: { attack: 0.06, decay: 0.2, sustain: 0.5, baseFrequency: 300, octaves: 2.5 }
                     }).toDestination();
                     synth.volume.value = -10;
-                    synth.triggerAttackRelease('G4', '8n', now);
-                    synth.triggerAttackRelease('A4', '8n', now + 0.22);
-                    synth.triggerAttackRelease('C5', '8n', now + 0.44);
-                    synth.triggerAttackRelease('E5', '4n', now + 0.66);
+                    synth.triggerAttackRelease('A4', '8n', now);
+                    synth.triggerAttackRelease('B4', '8n', now + 0.22);
+                    synth.triggerAttackRelease('D5', '8n', now + 0.44);
+                    synth.triggerAttackRelease('F#5', '4n', now + 0.66);
                 } else if (instrument === 'flute') {
-                    // Airy Pure Sine/Triangle Flute Melody
                     const synth = new Tone.Synth({
                         oscillator: { type: 'sine' },
                         envelope: { attack: 0.12, decay: 0.1, sustain: 0.7, release: 0.8 }
                     }).toDestination();
                     synth.volume.value = -6;
-                    synth.triggerAttackRelease('E5', '8n', now);
-                    synth.triggerAttackRelease('G5', '8n', now + 0.22);
-                    synth.triggerAttackRelease('A5', '8n', now + 0.44);
-                    synth.triggerAttackRelease('B5', '4n', now + 0.66);
+                    synth.triggerAttackRelease('F#5', '8n', now);
+                    synth.triggerAttackRelease('A5', '8n', now + 0.22);
+                    synth.triggerAttackRelease('B5', '8n', now + 0.44);
+                    synth.triggerAttackRelease('D6', '4n', now + 0.66);
                 }
-            } catch (e) {
-                console.warn('Audio preview unavailable:', e);
+            } catch (err) {
+                console.warn('Audio preview unavailable:', err);
             }
         }
     </script>
